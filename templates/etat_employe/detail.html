@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Détail état employé{% endblock %}
+{% block content %}
+<div class="card">
+  <div class="card-body">
+    <h1 class="h5">{{ obj.libelle_lat }} <small class="text-muted">({{ obj.code }})</small></h1>
+    <p class="mb-2"><strong>Libellé (arabe):</strong> {{ obj.libelle_ar }}</p>
+    <p class="mb-3"><strong>Allocation familiale:</strong> {% if obj.touche_allocation_familiale %}Oui{% else %}Non{% endif %}</p>
+
+    <a class="btn btn-outline-secondary" href="{% url 'etatemploye_update' obj.pk %}">Modifier</a>
+    <a class="btn btn-outline-danger" href="{% url 'etatemploye_delete' obj.pk %}">Supprimer</a>
+    <a class="btn btn-secondary" href="{% url 'etatemploye_list' %}">Retour</a>
+  </div>
+</div>
+{% endblock %}

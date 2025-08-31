@@ -1,0 +1,18 @@
+{# templates/_sidebar.html #}
+<nav>
+  <ul>
+    <li><a href="{% url 'home' %}">🏠 Tableau de bord</a></li>
+    {% for section in MENU %}
+      {% if section.group %}
+        <li class="group">{{ section.group }}</li>
+        <ul>
+          {% for it in section.items %}
+            <li><a href="{% url it.url %}">{{ it.label }}</a></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <li><a href="{% url section.url %}">{{ section.label }}</a></li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</nav>

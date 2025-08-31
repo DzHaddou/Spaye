@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Supprimer état employé{% endblock %}
+{% block content %}
+<div class="card border-danger">
+  <div class="card-body">
+    <h1 class="h5 text-danger">Supprimer cet état employé ?</h1>
+    <p class="mb-3">Cette action est irréversible.</p>
+    <ul>
+      <li><strong>Code :</strong> {{ object.code }}</li>
+      <li><strong>Libellé (latin) :</strong> {{ object.libelle_lat }}</li>
+      <li><strong>Libellé (arabe) :</strong> {{ object.libelle_ar }}</li>
+      <li><strong>Allocation familiale :</strong> {% if object.touche_allocation_familiale %}Oui{% else %}Non{% endif %}</li>
+    </ul>
+    <form method="post">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Oui, supprimer</button>
+      <a class="btn btn-secondary" href="{% url 'etatemploye_list' %}">Annuler</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
